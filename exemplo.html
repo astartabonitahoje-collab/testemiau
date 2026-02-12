@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="imagens/favicon.ico">
+    <title>CAT-001 | Gato Sombra</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+        :root {
+            --cor-de-fundo: #0D0D0D;
+            --cor-de-fundo-main: #2D1B4E;
+            --cor-de-texto: #E8E4DC;
+            --cor-destaque: #D4A017;
+            --cor-perigo: #C41E3A;
+            --cor-nota-fundo: #3E2b56;
+            --cor-nota-texto: #E3D1F3;
+            --cor-borda: #4a3a6a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cor-de-fundo);
+            color: var(--cor-de-texto);
+            font-family: 'Courier Prime', monospace;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .documento {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--cor-borda);
+            background-color: var(--cor-de-fundo-main);
+        }
+
+        /* CABEÇALHO CLASSIFICADO */
+        .cabecalho-classificado {
+            background-color: var(--cor-de-fundo);
+            border-bottom: 1px solid var(--cor-borda);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .aviso-classificado {
+            color: var(--cor-perigo);
+            font-family: 'Special Elite', monospace;
+            font-weight: bold;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+        }
+
+        .codigo-registro {
+            color: var(--cor-destaque);
+            font-family: 'Special Elite', monospace;
+            font-size: 1.8em;
+            margin-top: 10px;
+        }
+
+        /* SEÇÕES */
+        .secao {
+            border-bottom: 1px solid var(--cor-borda);
+            padding: 15px 20px;
+        }
+
+        .secao:last-child {
+            border-bottom: none;
+        }
+
+        .secao-titulo {
+            color: var(--cor-destaque);
+            font-family: 'Special Elite', monospace;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--cor-borda);
+            padding-bottom: 5px;
+        }
+
+        /* INFO RÁPIDA */
+        .info-rapida {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+
+        .info-item {
+            flex: 1 1 50%;
+            padding: 8px 0;
+            border-bottom: 1px dotted var(--cor-borda);
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: var(--cor-nota-texto);
+        }
+
+        .info-valor {
+            color: var(--cor-de-texto);
+        }
+
+        /* NÍVEL DE AMEAÇA */
+        .nivel-ameaca {
+            display: inline-block;
+            padding: 2px 8px;
+            font-weight: bold;
+            font-family: 'Special Elite', monospace;
+        }
+
+        .nivel-critico {
+            background-color: var(--cor-perigo);
+            color: #fff;
+        }
+
+        .nivel-alto {
+            background-color: var(--cor-destaque);
+            color: #000;
+        }
+
+        .nivel-medio {
+            background-color: var(--cor-nota-fundo);
+            color: var(--cor-nota-texto);
+        }
+
+        .nivel-baixo {
+            background-color: #2d4a2d;
+            color: #fff;
+        }
+
+        /* IMAGEM */
+        .secao-imagem {
+            text-align: center;
+            background-color: var(--cor-de-fundo);
+        }
+
+        .secao-imagem img {
+            max-width: 300px;
+            border: 1px solid var(--cor-borda);
+        }
+
+        .legenda-imagem {
+            font-size: 0.8em;
+            color: var(--cor-nota-texto);
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* LISTAS */
+        ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        ul li::before {
+            content: "▸ ";
+            color: var(--cor-destaque);
+        }
+
+        ul li {
+            margin-bottom: 5px;
+        }
+
+        /* TEXTO CENSURADO */
+        .censurado {
+            background-color: #000;
+            color: #000;
+            padding: 0 3px;
+            cursor: pointer;
+        }
+
+        .censurado:hover {
+            background-color: var(--cor-nota-fundo);
+            color: var(--cor-nota-texto);
+        }
+
+        /* AVISO/ALERTA */
+        .aviso-box {
+            border: 1px solid var(--cor-perigo);
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+            background-color: rgba(196, 30, 58, 0.1);
+        }
+
+        .aviso-box::before {
+            content: "⚠ AVISO ⚠";
+            display: block;
+            color: var(--cor-perigo);
+            font-family: 'Special Elite', monospace;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* INCIDENTE */
+        .secao-incidente {
+            background-color: rgba(196, 30, 58, 0.1);
+            border-left: 3px solid var(--cor-perigo);
+        }
+
+        .secao-incidente .secao-titulo {
+            color: var(--cor-perigo);
+        }
+
+        /* NOTAS */
+        .nota {
+            font-style: italic;
+            color: var(--cor-nota-texto);
+            font-size: 0.9em;
+            background-color: var(--cor-nota-fundo);
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        /* SEPARADOR */
+        hr {
+            border: none;
+            border-top: 1px dashed var(--cor-borda);
+            margin: 15px 0;
+        }
+
+        /* LINK VOLTAR */
+        .link-voltar {
+            display: block;
+            text-align: center;
+            padding: 15px;
+            color: var(--cor-de-texto);
+            text-decoration: none;
+            border-top: 1px solid var(--cor-borda);
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .link-voltar:hover {
+            color: var(--cor-destaque);
+        }
+
+        /* RODAPÉ DO DOCUMENTO */
+        .rodape-doc {
+            text-align: center;
+            padding: 10px;
+            font-size: 0.8em;
+            color: var(--cor-nota-texto);
+            border-top: 1px solid var(--cor-borda);
+            background-color: var(--cor-de-fundo);
+        }
+
+        /* LINKS */
+        a {
+            color: var(--cor-destaque);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="documento">
+        <!-- CABEÇALHO -->
+        <div class="cabecalho-classificado">
+            <p class="aviso-classificado">▓▓ DOCUMENTO CLASSIFICADO ▓▓</p>
+            <p class="codigo-registro">CAT-001</p>
+        </div>
+
+        <!-- INFORMAÇÕES RÁPIDAS -->
+        <div class="secao">
+            <div class="info-rapida">
+                <div class="info-item">
+                    <span class="info-label">DESIGNAÇÃO:</span>
+                    <span class="info-valor">Gato Sombra</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">NÍVEL:</span>
+                    <span class="nivel-ameaca nivel-alto">ALTO</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">STATUS:</span>
+                    <span class="info-valor">CONTIDO</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">LOCALIZAÇÃO:</span>
+                    <span class="info-valor">Setor 7-B</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMAGEM -->
+        <div class="secao secao-imagem">
+            <img src="imagens/gatokiwi.png" alt="Gato Sombra">
+            <p class="legenda-imagem">Foto capturada durante incidente de <span class="censurado">██/██/2024</span></p>
+        </div>
+
+        <!-- DESCRIÇÃO -->
+        <div class="secao">
+            <p class="secao-titulo">DESCRIÇÃO</p>
+            <p>
+                CAT-001 é uma entidade felina anômala que manifesta propriedades de manipulação de sombras.
+                Seu corpo parece ser composto parcialmente de uma substância escura não identificada,
+                capaz de se mesclar com sombras próximas.
+            </p>
+            <p class="nota">
+                Nota: A entidade demonstra inteligência acima do normal para felinos comuns.
+            </p>
+        </div>
+
+        <!-- HABILIDADES -->
+        <div class="secao">
+            <p class="secao-titulo">HABILIDADES CONHECIDAS</p>
+            <ul>
+                <li>Manipulação de sombras em um raio de 5 metros</li>
+                <li>Capacidade de se tornar bidimensional por curtos períodos</li>
+                <li>Visão noturna aprimorada</li>
+                <li><span class="censurado">████████████████</span></li>
+            </ul>
+        </div>
+
+        <!-- FRAQUEZAS -->
+        <div class="secao">
+            <p class="secao-titulo">FRAQUEZAS</p>
+            <ul>
+                <li>Luz intensa (acima de 1000 lúmens)</li>
+                <li>Incapaz de manipular sombras em ambientes totalmente iluminados</li>
+                <li>Vulnerável a <span class="censurado">████████</span></li>
+            </ul>
+        </div>
+
+        <!-- PROCEDIMENTOS -->
+        <div class="secao">
+            <p class="secao-titulo">PROCEDIMENTOS DE CONTENÇÃO</p>
+            <div class="aviso-box">
+                Apenas pessoal nível 3 ou superior pode acessar a câmara de contenção.
+            </div>
+            <p>
+                CAT-001 deve ser mantido em uma câmara de 5x5x3 metros com iluminação constante
+                de no mínimo 800 lúmens em todos os cantos. Paredes devem ser pintadas de branco
+                para minimizar formação de sombras.
+            </p>
+            <p style="margin-top: 10px;">
+                Alimentação: ração padrão para felinos, 2x ao dia. Sob nenhuma circunstância
+                oferecer carne crua.
+            </p>
+        </div>
+
+        <!-- INCIDENTE -->
+        <div class="secao secao-incidente">
+            <p class="secao-titulo">▓▓ INCIDENTE 001-A ▓▓</p>
+            <p>
+                <strong>Data:</strong> <span class="censurado">██/██/2023</span><br>
+                <strong>Local:</strong> Corredor B-7<br><br>
+                Durante uma falha elétrica de <span class="censurado">██</span> segundos, CAT-001 conseguiu
+                escapar temporariamente de sua contenção. <span class="censurado">██</span> funcionários
+                foram afetados antes da recaptura.
+            </p>
+            <p class="nota">
+                Relatório completo disponível apenas para pessoal nível 4.
+            </p>
+        </div>
+
+        <!-- HISTÓRIA -->
+        <div class="secao">
+            <p class="secao-titulo">HISTÓRICO</p>
+            <p>
+                Clique <a href="#">aqui</a> para acessar o histórico completo de CAT-001.
+            </p>
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="rodape-doc">
+            Última atualização: 08/02/2026 | Responsável: <span class="censurado">Dr. ████████</span>
+        </div>
+
+        <!-- VOLTAR -->
+        <a href="index.html" class="link-voltar">[ Voltar para a lista de registros ]</a>
+    </div>
+</body>
+
+</html>
